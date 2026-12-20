@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>句读 · 古籍标点校对</title>
+<style>
+:root{--ink:#192f33;--red:#a33122;--paper:#fbf9f2;--gray:#536463;--line:#d9d7ca}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1240px;margin:auto;padding:0 4% 25px}header,.bar,.tools,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0 19px;border-bottom:2px solid var(--ink)}.seal{background:var(--red);color:white;padding:6px 9px;font: bold 27px SimSun,serif;letter-spacing:3px;border-radius:3px}h1{font-size:21px;margin:0}small,#mode,.source{font-size:14px;color:var(--gray)}#mode{margin-left:auto}nav{gap:7px;margin:21px 0}button{cursor:pointer;font:inherit;padding:9px 15px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:4px}button[aria-pressed=true],#run{color:white;background:var(--ink);border-color:var(--ink)}button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:wait}
+textarea,.copy{font:clamp(20px,1.65vw,25px)/1.78 "Source Han Serif SC","Songti SC","SimSun",serif;letter-spacing:.025em}textarea{width:100%;background:transparent;display:block;margin:6px 0;border:none;color:inherit;resize:vertical;min-height:100px;padding:4px 0}textarea[readonly]{resize:none}.bar{justify-content:space-between}.bar b{font-size:16px}.tools{gap:8px}.tools button{font-size:14px;padding:6px 11px}.card{background:#fffefa;border:1px solid var(--line);padding:18px 22px;margin-top:15px;border-radius:6px}.copy{margin:10px 0 0;overflow-wrap:anywhere}em{color:var(--red);font-weight:bold;font-style:normal}mark{background:#f9deb5;color:inherit}.status{color:#146a53;font-size:15px}.warn{color:var(--red)}.note{font-size:16px;line-height:1.7;border-left:3px solid var(--red);padding:0 13px;margin:18px 0}.source{margin:14px 0;line-height:1.6}#out{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}[hidden]{display:none!important}@media(max-width:740px){header{padding:13px 0}.card{padding:12px}#mode{margin-left:0}button{padding:7px 10px}nav{margin:14px 0}.copy,textarea{font-size:19px}}
+</style>
+<main><header><span class="seal">句读</span><h1>古籍标点校对</h1><span id="mode">离线回放 · 800 段评测摘例</span></header>
+<nav id="tabs" aria-label="选择样例"></nav>
+<section><div class="bar"><b id="inTitle">待校原文</b><span id="count"></span></div>
+<textarea id="raw" aria-label="待校原文" readonly></textarea><div class="bar"><div class="tools"><button id="run" hidden>运行 V9-A</button><span id="msg" role="status"></span></div><small>朱色为标点 · 浅黄为案例关注字</small></div></section>
+<section class="card" id="card"><div class="bar"><div class="tools" id="models"></div><span class="status" id="status"></span></div><div id="answer" class="copy" aria-live="polite"></div><div id="out"><div class="bar"><b>参考标点</b><small id="match"></small></div><div class="copy" id="gold"></div></div></section>
+<p class="note" id="note"></p><div class="source" id="source"></div></main>
+<script>
+const cases=[{"group":"C","book":"北齐书","chapter":"北齐书‧卷十二 列传第四 文宣四王　孝昭六王　武成十二王","id":"v5-da58415da04a70a37e","raw":"高宝宁在营州表上尊号绍义遂即皇帝位称武平元年以赵穆为天水王他钵闻宝宁得平州亦招诸部各举兵南向云共立范阳王作齐帝为其报雠周武帝大集兵于云阳将亲北伐遇疾暴崩","ref":"高宝宁在营州，表上尊号，绍义遂即皇帝位，称武平元年。以赵穆为天水王。他钵闻宝宁得平州，亦招诸部，各举兵南向，云共立范阳王作齐帝，为其报雠。周武帝大集兵于云阳，将亲北伐，遇疾暴崩。","base":"高宝宁在营州表上尊号，绍义遂即皇帝位，称武平元年，以赵穆为天水王。他钵闻宝宁得平州，亦招诸部，各举兵南向，云：“共立范阳王作齐帝，为其报仇。”周武帝大集兵于云阳，将亲北伐，遇疾暴崩。","lora":"高宝宁在营州表上尊号，绍义遂即皇帝位，称武平元年。以赵穆为天水王。他钵闻宝宁得平州，亦招诸部，各举兵南向云，共立范阳王作齐帝，为其报雠。周武帝大集兵于云阳，将亲北伐，遇疾暴崩。","v9":"高宝宁在营州，表上尊号，绍义遂即皇帝位，称武平元年。以赵穆为天水王。他钵闻宝宁得平州，亦招诸部，各举兵南向，云共立范阳王作齐帝，为其报雠。周武帝大集兵于云阳，将亲北伐，遇疾暴崩。","kept":[false,true,true],"errors":[2,3,0],"review":""},{"group":"A","book":"汉书","chapter":"卷二十七中之上\n五行志第七中之上","id":"v5-bbda7a674d5fc60996","raw":"外和大国内获二邑取胜邻国有炕阳动众之应十六年九月大雩先是昭公母夫人归氏薨昭不戚又大搜于比蒲晋叔向曰鲁有大丧而不废搜国不恤丧不忌君也君亡戚容不顾亲也殆其失国","ref":"外和大国，内获二邑，取胜邻国，有炕阳动众之应。十六年“九月，大雩”。先是，昭公母夫人归氏薨，昭不戚，又大搜于比蒲。晋叔向曰：“鲁有大丧而不废搜。国不恤丧，不忌君也；君亡戚容，不顾亲也。殆其失国”。","base":"外大，国内获二邑，取胜邻国，有炕阳动众之应。十六年九月，大雩。先是，昭公母夫人归氏薨，昭不戚，又大搜于比、蒲。晋叔向曰：“鲁有大丧而不废搜，国不恤丧，不忌君也；君亡戚容，不顾亲也。殆其失国！”","lora":"外和，大国内获，二邑取胜，邻国有炕阳动众之应。十六年九月，大雩。先是，昭公母夫人归氏薨，昭不戚。又大搜于比、蒲。晋叔向曰：“鲁有大丧而不废搜，国不恤丧，不忌君也。君亡戚容，不顾亲也。殆其失国。”","v9":"外和大国，内获二邑，取胜邻国，有炕阳动众之应。十六年九月，大雩。先是，昭公母夫人归氏薨，昭不戚。又大搜于比蒲。晋叔向曰：“鲁有大丧而不废搜。国不恤丧，不忌君也。君亡戚容，不顾亲也。殆其失国。”","kept":[false,true,true],"errors":[3,7,0],"review":""},{"group":"B","book":"论语","chapter":"季氏","id":"v5-79d76ab72fd3b02870","raw":"孔子曰君子有九思视思明听思聪色思温貌思恭言思忠事思敬疑思问忿思难见得思义孔子曰见善如不及见不善如探汤吾见其人矣吾闻其语矣隐居以求其志行义以达其道吾闻其语矣未见其人也","ref":"孔子曰：“君子有九思：视思明，听思聪，色思温，貌思恭，言思忠，事思敬，疑思问，忿思难，见得思义。”孔子曰：“见善如不及，见不善如探汤；吾见其人矣。吾闻其语矣。隐居以求其志，行义以达其道；吾闻其语矣，未见其人也。”","base":"孔子曰：“君子有九思：视思明，听思聪，色思温，貌思恭，言思忠，事思敬，疑思问，忿思难，见得思义。”孔子曰：“见善如不及，见不善如探汤。吾见其人矣，吾闻其语矣。隐居以求其志，行义以达其道。吾闻其语矣，未见其人也。”","lora":"孔子曰：“君子有九思：视思明，听思聪，色思温，貌思恭，言思忠，事思敬，疑思问，忿思难，见得思义。”孔子曰：“见善如不及，见不善如探汤。吾见其人矣，吾闻其语矣。隐居以求其志，行义以达其道。吾闻其语矣，未见其人也。”","v9":"孔子曰：“君子有九思：视思明，听思聪，色思温，貌思恭，言思忠，事思敬，疑思问，忿思难，见得思义。”孔子曰：“见善如不及，见不善如探汤。吾见其人矣，吾闻其语矣。隐居以求其志，行义以达其道，吾闻其语矣，未见其人也。”","kept":[true,true,true],"errors":[0,0,0],"review":""},{"group":"D","book":"長阿含經","chapter":"T01n0001","id":"v5-bd980e1cac911d35ce","raw":"梵志彼苦行者自不殺生不教人殺自不偷盜不教人盜自不邪婬不教人婬自不妄語亦不教人為彼以慈心遍滿一方餘方亦爾慈心廣大無二無量無有結恨遍滿世間悲喜捨心亦復如是齊此苦行名為樹節","ref":"“梵志！彼苦行者，自不殺生，不教人殺，自不偷盜，不教人盜，自不邪婬，不教人婬，自不妄語，亦不教人為；彼以慈心遍滿一方，餘方亦爾，慈心廣大，無二無量，無有結恨，遍滿世間，悲、喜、捨心，亦復如是，齊此苦行，名為樹節。”","base":"梵志，彼苦行者：自不殺生，不教人殺；自不偷盜，不教人盜；自不邪婬，不教人婬；自不妄語，亦不教人。為彼以慈心遍滿一方，餘方亦爾。慈心廣大，無二無量，無有結恨，遍滿世間。悲、喜、捨心，亦復如是。齊此苦行，名為樹節。","lora":"梵志，彼苦行者自不殺生，不教人殺；自不偷盜，不教人盜；自不邪婬，不教人婬；自不妄語，亦不教人。為彼以慈心遍滿一方，餘方亦爾。慈心廣大，無二無量，無有結恨，遍滿世間。悲、喜、捨心亦復如是。齊此苦行，名為樹節。","v9":"梵志，彼苦行者，自不殺生不教人殺，自不偷盜不教人盜，自不邪婬不教人婬，自不妄語，亦不教人為彼以慈心遍滿一方，餘方亦爾，慈心廣大無二無量，無有結恨，遍滿世間。悲喜捨心亦復如是。齊此苦行名為樹節。","kept":[true,true,true],"errors":[2,4,9],"review":""},{"group":"D","book":"農政全書","chapter":"農政全書/卷11","id":"v5-bd5e1b8bc19f87bde5","raw":"諺云旱年只怕沿江跳水年只怕北江紅一云太湖晴上文言亢旱之年望雨如望恩纔是四方遠處雲生陣起或自東引而西自西而東所謂沿江跳也則此雨非但今日不至必每日如之即是久旱之兆也澇年每至晚時雨忽至雲稍浮北似霞非霞紅光耀日雨必隨作當主夜夜如此直至大暑而後已謂之北江紅此吳語也故指北江為太湖若是晚霽必兼西天但晴無雨諺云西北赤好晒麥","ref":"諺云：“旱年只怕沿江跳，水年只怕北江紅。”一云：“太湖晴。”上文言亢旱之年，望雨如望恩，纔是四方遠處雲生陣起，或自東引而西，自西而東，所謂沿江跳也。則此雨，非但今日不至，必每日如之，即是久旱之兆也。澇年，每至晚時，雨忽至，雲稍浮北，似霞非霞，紅光耀日，雨必隨作，當主夜夜如此，直至大暑而後已，謂之北江紅。此吳語也，故指北江為太湖。若是晚霽，必兼西天，但晴無雨。諺云：“西北赤，好晒麥。”","base":"諺云：“旱年只怕沿江跳，水年只怕北江紅。”一云：“太湖晴，上文言亢旱之年，望雨如望恩，纔是四方遠處雲生陣起，或自東引而西，自西而東，所謂沿江跳也。則此雨非但今日不至，必每日如之，即是久旱之兆也。澇年每至晚時，雨忽至，雲稍浮北，似霞非霞，紅光耀日，雨必隨作，當主夜夜如此，直至大暑而後已，謂之北江紅。此吳語也，故指北江為太湖。若是晚霽，必兼西天但晴，無雨。”諺云：“西北赤，好晒麥。”","lora":"諺云：“旱年只怕沿江跳，水年只怕北江紅。”一云：“太湖晴。”上文言亢旱之年，望雨如望恩，纔是四方遠處雲生陣起，或自東引而西，自西而東，所謂沿江跳也，則此雨非但今日不至，必每日如之，即是久旱之兆也。澇年每至晚時，雨忽至，雲稍浮北，似霞非霞，紅光耀日，雨必隨作，當主夜夜如此，直至大暑而後已，謂之北江紅，此吳語也。故指北江為太湖。若是晚霽，必兼西天，但晴無雨。諺云：“西北赤，好晒麥。”","v9":"諺云：旱年只怕沿江跳，水年只怕北江紅。”一云：太湖晴上文言亢旱之年，望雨如望恩，纔是四方遠處雲生陣起，或自東引而西，自西而東，所謂“沿江跳也。則此雨非但今日不至，必每日如之，即是久旱之兆也。澇年，每至晚時，雨忽至，雲稍浮北，似霞非霞，紅光耀日，雨必隨作，當主夜夜如此，直至大暑而後已，謂之“北江紅，此吳語也，故指北江為太湖。若是晚霽，必兼西天但晴無雨。諺云：“西北赤，好晒麥。”","kept":[true,true,true],"errors":[4,2,3],"review":"成对标点不匹配"}], $=s=>document.getElementById(s);
+const tips=['对照“报雠”与“报仇”。基模改动了原字，V9-A 保留“雠”，本段与参考逐字一致。','注意开头“外和大国”。基模漏掉“和”。V9-A 的断点位置全部命中，仍有引号、句号等差异。','“善如探汤”之后，参考用分号，V9-A 用句号。两者断点位置相同，完整标点不同。','反例。重复句式中有多处漏断，格式通过仍须人工校对。','复核案例。引号不匹配时保留原预测并提示复核，不能自动交稿。'];
+const names=['基模','生成式 LoRA','V9-A'],keys=['base','lora','v9'];
+let which=0,model=2,seq=0;
+function button(parent,txt,act){const b=document.createElement('button');b.textContent=txt;b.onclick=act;$(parent).append(b);return b}
+function press(parent,i){Array.from($(parent).children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function paint(id,s){const t=$(id);t.replaceChildren();for(const ch of s){let tag=/[，。、；：？！“”《》（）]/.test(ch)?'em':which===0&&'雠仇'.includes(ch)?'mark':'';if(!tag)t.append(ch);else{const e=document.createElement(tag);e.textContent=ch;t.append(e)}}}
+function resize(){const t=$('raw');t.style.height='auto';t.style.height=t.scrollHeight+6+'px';$('count').textContent=Array.from(t.value.replace(/\s/g,'')).length+' 字'}
+function show(i){
+ seq++;which=i;const x=cases[i];const live=i===cases.length;
+ press('tabs',i);press('models',model);$('msg').textContent='';$('run').hidden=!live;$('run').disabled=false;$('raw').readOnly=!live;
+ $('raw').value=live?cases[0].raw:x.raw;resize();$('card').hidden=live;$('models').hidden=live;$('out').hidden=live;
+ $('note').textContent=live?'输入 1 至 200 个未标点汉字，空白会被忽略。单段推理不读取参考答案。':tips[i];
+ $('source').textContent=live?'Qwen3.5-9B · V9-A / 500 步 · 本机转发至 GPU 推理':x.chapter+'　·　'+x.id+'　·　固定评测输出';
+ if(live)return;
+ paint('gold',x.ref);paint('answer',x[keys[model]]);
+ $('match').textContent=x.ref===x[keys[model]]?'与参考完全一致':'与参考有差异';
+ const warn=!x.kept[model]||model===2&&x.review;
+ $('status').className='status'+(warn?' warn':'');
+ $('status').textContent=(x.kept[model]?'原字保留':'原字变动')+' · 断点差异 '+x.errors[model]+' 处'+(model===2&&x.review?' · 需复核：'+x.review:'')
+}
+cases.forEach((x,i)=>button('tabs',x.book,()=>{model=2;show(i)}));
+names.forEach((x,i)=>button('models',x,()=>{model=i;show(which)}));
+$('raw').oninput=()=>{seq++;resize();$('card').hidden=true;$('msg').textContent='';$('run').disabled=false};
+window.addEventListener('resize',resize);
+if(/^https?:$/.test(location.protocol) && location.pathname==='/'){
+ $('mode').textContent='评测回放 / 实时推理';button('tabs','实时推理',()=>show(cases.length))
+}
+$('run').onclick=async()=>{
+ const n=++seq;$('card').hidden=true;$('run').disabled=true;$('msg').textContent='正在断句…';
+ try{const r=await fetch('/infer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('raw').value})});
+ const x=await r.json();if(n!==seq)return;if(!r.ok)throw Error(x.error||'请求失败');
+ $('msg').textContent='推理完成';$('card').hidden=false;paint('answer',x.text);
+ $('status').textContent=x.review?'原字保留 · 需复核：'+x.review:'原字保留 · 格式校验通过'+(x.repaired?' · 已修复配对或句末标点':'');
+ $('status').className='status'+(x.review?' warn':'');
+ }catch(e){if(n===seq)$('msg').textContent=e.message||'连接失败'}finally{if(n===seq)$('run').disabled=false}
+};show(0);
+</script></html>

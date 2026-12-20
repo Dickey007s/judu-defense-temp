@@ -1,0 +1,8 @@
+{
+  "arm": "V9-A",
+  "seed": 2026,
+  "split": "f851d968051086bde3bc8a83ee367495822680731287f42605986cc267deebd0",
+  "recipe": "2f1331688f2c682ddb2d30d92355699fe1a1effefaaa5f35bad27170f234ab43",
+  "script": "28568914480069a03e696a7b4dff28c708f9261bc4fddf6a4c7b73d74f667432",
+  "protocol": "primary step625 vs V8-A seed2026 step625; original and aggregate .5; secondary dev-best original break F1 then exact; threshold .30:.025:.70 dev-only"
+}

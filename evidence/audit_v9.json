@@ -1,0 +1,44 @@
+{
+  "train_books": 40,
+  "train_rows": 10000,
+  "train_chars": 967009,
+  "dev_books": 12,
+  "dev_rows": 240,
+  "dev_chars": 18042,
+  "peak_GiB": 20.35,
+  "steps": 625,
+  "new_domains": {
+    "其他": 80,
+    "法律": 70,
+    "农技": 200,
+    "佛典": 300,
+    "医药": 150,
+    "地志": 200
+  },
+  "A_train_overlap_books": [
+    "夢溪筆談",
+    "春秋左传",
+    "汉书",
+    "礼记",
+    "資治通鑑"
+  ],
+  "B_train_overlap_books": [],
+  "C_train_overlap_books": [],
+  "D_train_overlap_books": [],
+  "n": 800,
+  "strict": 798,
+  "same_breaks": 157,
+  "same_all": 20,
+  "issues": [
+    [
+      "孟子",
+      "v5-eee56d44acd6264c7d",
+      "成对标点不完整"
+    ],
+    [
+      "農政全書",
+      "v5-bd5e1b8bc19f87bde5",
+      "成对标点不匹配"
+    ]
+  ]
+}

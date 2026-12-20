@@ -1,0 +1,130 @@
+{
+  "arm": "V9-A",
+  "seed": 2026,
+  "split": "f851d968051086bde3bc8a83ee367495822680731287f42605986cc267deebd0",
+  "recipe": "2f1331688f2c682ddb2d30d92355699fe1a1effefaaa5f35bad27170f234ab43",
+  "script": "28568914480069a03e696a7b4dff28c708f9261bc4fddf6a4c7b73d74f667432",
+  "protocol": "primary step625 vs V8-A seed2026 step625; original and aggregate .5; secondary dev-best original break F1 then exact; threshold .30:.025:.70 dev-only",
+  "step": 500,
+  "files": {
+    "adapter_model.safetensors": "9702ad3cf961397b294062e6d5903eb352ebe352c373ff8c2852e9a15d2696e3",
+    "adapter_config.json": "bfe7303bd9e081474309b2abd1aa3d6a1e1a8cc66f42a56a4c2a3eebab137ae8",
+    "heads.safetensors": "caeb3ea6bb130d23f76af28936b0182caab09cb2e6a0afd95dbdbf7239a0e98f",
+    "labels.json": "fd7bafb691248893c851fe5a9ca178594c9db225b8630c5aa7e53ed756312af6"
+  },
+  "base": "/path/to/llm_project/models/Qwen3.5-9B",
+  "config": {
+    "model": "Qwen3.5-9B",
+    "init": "fresh_base_per_run",
+    "recipe": "v6_qwen_tag_01",
+    "training_seeds": [
+      42,
+      123,
+      2026
+    ],
+    "arms": {
+      "V8-A": {
+        "weighted": true,
+        "auxiliary": false
+      },
+      "V8-B": {
+        "weighted": true,
+        "auxiliary": true
+      }
+    },
+    "optional_ablation": {
+      "V8-A0": {
+        "weighted": false,
+        "auxiliary": false,
+        "seeds": [
+          42
+        ]
+      }
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target": "same 248 text modules as V6-B"
+    },
+    "heads": {
+      "input": 4096,
+      "dropout": 0.1,
+      "main": 89,
+      "boundary": 2,
+      "type": 7,
+      "pair": 6,
+      "type_order": "，。、；：？！",
+      "pair_order": "“”《》（）",
+      "loss_weights": [
+        1,
+        0.3,
+        0.4,
+        0.15
+      ],
+      "pair_positive_weight": 5
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lora_lr": 0.0001,
+      "heads_lr": 0.0005,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1,
+      "lr_schedule": "cosine",
+      "warmup_steps": 94
+    },
+    "training": {
+      "precision": "bf16",
+      "heads": "fp32",
+      "micro_batch": 4,
+      "accumulation": 4,
+      "effective_batch": 16,
+      "steps_per_epoch": 625,
+      "max_epochs": 3,
+      "max_steps": 1875,
+      "eval_steps": 125,
+      "early_stop_evals": 4,
+      "min_steps": 625,
+      "max_tokens": 1024
+    },
+    "checkpoint": {
+      "primary": "validation_constrained_break_micro_f1",
+      "tiebreak": [
+        "validation_constrained_exact_micro_f1",
+        "earlier_step"
+      ]
+    },
+    "decoder": {
+      "type": "v7_siku_01.validation.constrained",
+      "width": 8,
+      "fallback": "retain_raw_for_review",
+      "auxiliary_inference": false
+    },
+    "data": {
+      "selection_sha": "f91b00be7fe566276c7fdc99bfebe842899bac96f0a05f59dae738fc911f7350",
+      "labels_sha": "8c60cffc7e000b14d89d1f90990d19aa9f41479bffc639ad49417749098df508",
+      "rows": 10000,
+      "validation": 160,
+      "test": 800,
+      "genre_weights": {
+        "纪传体史书": 0.55,
+        "诸子与政论": 1.931669,
+        "经学与训诂": 1.125943,
+        "编年与经传叙事": 0.826023,
+        "笔记杂说": 1.360828,
+        "法律与司法": 2,
+        "诗歌": 2,
+        "地志与技术": 2
+      },
+      "type_weights": {
+        "，": 0.55,
+        "。": 0.704476,
+        "：": 1.755638,
+        "？": 2,
+        "、": 1.585573,
+        "！": 2,
+        "；": 2
+      }
+    }
+  }
+}
